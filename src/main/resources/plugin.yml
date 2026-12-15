@@ -1,0 +1,13 @@
+name: PoisonBlade
+version: 1.0.0
+main: ru.poisonblade.PoisonBladePlugin
+api-version: '1.21'
+commands:
+  poisonblade:
+    description: Выдать Ядовитый клинок
+    usage: /poisonblade give [игрок] | /poisonblade spear [игрок]
+permissions:
+  poisonblade.spear:
+    default: op
+  poisonblade.give:
+    default: op

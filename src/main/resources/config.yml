@@ -1,0 +1,79 @@
+# Предмет определяется по item_model (тот же, что в ресурспаке)
+item-model: "server:poison_blade"
+
+# Удар: каждый удар добавляет яд, время суммируется до max-hits ударов
+hit:
+  poison-seconds: 2
+  max-hits: 8
+  amplifier: 0          # 0 = Яд I
+
+# ПКМ: ударная волна
+shockwave:
+  radius: 4
+  poison-seconds: 5
+  poison-amplifier: 1   # 1 = Яд II
+  knockback: 1.2
+  vertical: 0.4
+  cooldown-seconds: 0
+
+# Шифт + ПКМ: снять яд и нанести чистый урон (без учёта брони)
+cure:
+  radius: 10
+  damage: 6.0           # 6 HP = 3 сердца
+  only-poisoned: true   # бить только тех, у кого есть яд
+  cooldown-seconds: 0
+  # Сообщение в чате, если игрок умер от этой способности (MiniMessage; <victim> и <killer> - ники)
+  death-message: "<green><victim></green> <gray>был отравлен ядом клинка игрока</gray> <green><killer></green>"
+
+# Предмет и его описание. Цвета и стили - в формате MiniMessage:
+# <green> <dark_green> <gold> <white> <gray> <b> (жирный) <st> (зачёркнутый) <!i> (без курсива)
+# Числа подставляются из настроек выше: %hit_seconds% %max_hits% %shock_radius% %shock_seconds%
+# %shock_level% %shock_cd% %cure_radius% %cure_damage% %cure_cd%
+# Строки с перезарядкой скрываются, если cooldown-seconds = 0.
+item:
+  base-material: NETHERITE_SWORD   # урон 8 и скорость 1.6, как в вашем примере
+  unbreakable: true
+  name: "<!i><b><green>Ядовитый клинок"
+  lore:
+    - "<!i><dark_green><st>                                  </st>"
+    - "<!i><b><gold>ЛЕГЕНДАРНОЕ ОРУЖИЕ"
+    - ""
+    - "<!i><white>Клинок, пропитанный ядом древних болот."
+    - ""
+    - "<!i><green>✦ Пассивно: <white>Ядовитые удары"
+    - "<!i><white>Каждый удар отравляет врага на %hit_seconds% с."
+    - "<!i><white>Время яда суммируется до %max_hits% ударов."
+    - ""
+    - "<!i><green>✦ Способность: <white>Ядовитая волна (ПКМ)"
+    - "<!i><white>Ударная волна радиусом %shock_radius% блоков"
+    - "<!i><white>отталкивает врагов и накладывает"
+    - "<!i><white>Яд %shock_level% на %shock_seconds% секунд."
+    - "<!i><gray>Перезарядка: %shock_cd% секунд"
+    - ""
+    - "<!i><green>✦ Способность: <white>Очищение ядом (Шифт + ПКМ)"
+    - "<!i><white>Снимает яд с врагов в радиусе %cure_radius% блоков"
+    - "<!i><white>и наносит %cure_damage% HP чистого урона"
+    - "<!i><white>(броня не учитывается)."
+    - "<!i><gray>Перезарядка: %cure_cd% секунд"
+    - "<!i><dark_green><st>                                  </st>"
+
+# Анимация копья: Шифт + ПКМ - красная лента закручивается вдоль лезвия
+spear:
+  enabled: true
+  item-models:
+    - "server:spear"        # <- впишите сюда item_model вашего копья (можно несколько)
+  cooldown-seconds: 1.0
+  duration-ticks: 14        # за сколько тиков лента пробегает лезвие (20 тиков = 1 сек)
+  length: 2.4               # длина лезвия в блоках
+  radius: 0.18              # насколько широко лента обвивает копьё
+  turns: 3                  # сколько витков
+  strands: 2                # сколько лент (2 = двойная спираль)
+  trail-points: 12          # длина "хвоста" ленты (больше = плотнее)
+  trail-length: 0.35        # длина хвоста в долях лезвия
+  particle-size: 1.0
+  color-start: "#FF2A2A"    # цвет головы ленты
+  color-end: "#7A0000"      # цвет, в который лента темнеет
+  # положение начала лезвия относительно глаз игрока (подгоните под свою модель)
+  start-forward: 0.6
+  side: 0.35                # вправо
+  down: 0.3                 # вниз
